@@ -21,6 +21,7 @@ came (a model file) also names its origin as a second source.
 | `stress-ru-1` | large Russian stress list | CC-BY-SA-4.0, Apache-2.0, MIT |
 | `lang-ru-1` | Russian reading lists: yo, stress, words spelled alike, stress network (on the shelf) | CC-BY-SA-4.0, Apache-2.0, MIT |
 | `voice-en-1` | speech model for English, beside `voice-ru-1`'s encoder and decoder (on the shelf, three parts) | CC-BY-4.0 |
+| `llm-engine-1` | engine for local language models (GGUF), Android arm64 libraries (on the shelf) | MIT |
 | `llm-e2b-1` | Gemma 4 E2B instruct, Q4_K_M (two parts) | Apache-2.0 |
 | `llm-e2b-vision-1` | image projector for Gemma 4 E2B, F16 | Apache-2.0 |
 | `llm-e2b-draft-1` | draft model for Gemma 4 E2B, optional | Apache-2.0 |

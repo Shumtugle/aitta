@@ -1,0 +1,87 @@
+{
+ "name": "llm-engine-1",
+ "id": "llm-engine",
+ "version": 1,
+ "kind": "engine",
+ "about": "Engine for local language models (GGUF): llama.cpp b11368, Android arm64 libraries.",
+ "license": "MIT",
+ "file": "llm-engine-1.zip",
+ "origin": {
+  "files": {
+   "libggml-base.so": {
+    "bytes": 1088400,
+    "sha256": "a81f6017321a94ece0eeb6c57f30eb65d545240010ee6ed26d8f26a38193e111"
+   },
+   "libggml-cpu-android_armv8.0_1.so": {
+    "bytes": 933376,
+    "sha256": "1581018067f347b5f780dadb4873087bdb95c61f12b26f0dd8c5ba66080309af"
+   },
+   "libggml-cpu-android_armv8.2_1.so": {
+    "bytes": 967728,
+    "sha256": "163bd439a971d4a2546e7189f330b6128947ce23fb1238e13d39311b2949aa45"
+   },
+   "libggml-cpu-android_armv8.2_2.so": {
+    "bytes": 971424,
+    "sha256": "f537cb689409e67c91e7993c3a84c7706b7de705c81d6781c28a8458cd528161"
+   },
+   "libggml-cpu-android_armv8.6_1.so": {
+    "bytes": 983000,
+    "sha256": "2c5c40179652ebd5eb3aef1b191398d2d0f9c421dc29c776365afaf88903975c"
+   },
+   "libggml-cpu-android_armv9.0_1.so": {
+    "bytes": 987496,
+    "sha256": "016bca4d848567f3823516ffe0fd966342cadd4e516c865dcedf2fc4797afd91"
+   },
+   "libggml-cpu-android_armv9.2_1.so": {
+    "bytes": 987496,
+    "sha256": "d7056531f747fe6f8193df934c6a3106e41f7ae592cb8c8ea36d456df9857bd0"
+   },
+   "libggml-cpu-android_armv9.2_2.so": {
+    "bytes": 987496,
+    "sha256": "6bb44536b59f983ac7a49e48b378185d3b27350d6632032397fe93e688168a54"
+   },
+   "libggml.so": {
+    "bytes": 668696,
+    "sha256": "7c803f737d6149fd3dbb076b97da5446f5d34a56c7b445022186eab4b1e07b36"
+   },
+   "libllama-common.so": {
+    "bytes": 5819336,
+    "sha256": "823d440fad1aeb0b0715d84e1acd30a446a112088a3511fe5083aff2c7516b78"
+   },
+   "libllama-server-impl.so": {
+    "bytes": 7563504,
+    "sha256": "51b097cea845d9f7dde9bd2c2b54b0de73723525bb99ea2a80d2078e5df777f4"
+   },
+   "libllama.so": {
+    "bytes": 3485928,
+    "sha256": "901fbc0375004d44eb0bf640cc7a7a940f8ce2238d4ed66196446626041ba086"
+   },
+   "libmtmd.so": {
+    "bytes": 1363088,
+    "sha256": "fd7416f1c53d068f42da380984c979ef1d7a98902848c5f7192ed3ff857c10c6"
+   }
+  }
+ },
+ "take": [
+  "libggml-base.so",
+  "libggml-cpu-android_armv8.0_1.so",
+  "libggml-cpu-android_armv8.2_1.so",
+  "libggml-cpu-android_armv8.2_2.so",
+  "libggml-cpu-android_armv8.6_1.so",
+  "libggml-cpu-android_armv9.0_1.so",
+  "libggml-cpu-android_armv9.2_1.so",
+  "libggml-cpu-android_armv9.2_2.so",
+  "libggml.so",
+  "libllama-common.so",
+  "libllama-server-impl.so",
+  "libllama.so",
+  "libmtmd.so"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "expect": {
+  "bytes": 26810187,
+  "sha256": "2f54318c451aa2558be078ae2bb9478f1d54452888cf75f1a886140cb0deeffd"
+ }
+}
