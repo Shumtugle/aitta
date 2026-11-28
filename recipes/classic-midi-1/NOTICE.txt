@@ -1,0 +1,20 @@
+Classical piano library: 1276 live performances on a grand piano fitted with
+sensors, recorded at an international piano competition between 2004 and 2018,
+about 199 hours, as MIDI files with the pianists' own touch and pedalling.
+
+Source: the MAESTRO data set, version 3.0.0, MIDI only, by Curtis Hawthorne,
+Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang, Sander Dieleman,
+Erich Elsen, Jesse Engel and Douglas Eck (Google), from performances of the
+International Piano-e-Competition. Paper: "Enabling Factorized Piano Music
+Modeling and Generation with the MAESTRO Dataset", ICLR 2019.
+https://magenta.tensorflow.org/datasets/maestro
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International, text in LICENSE.txt. Non-commercial use only; this piece is
+shared under the same licence.
+
+Changes: every MIDI file is kept byte for byte, renamed to a short flat name
+(m0001.mid and on, in the order of composer, title and year); catalog.tsv lists
+each file with its composer, any arranger, its title, year and length as the
+data set gives them, its original path, and names and titles in Russian added
+here (a title is left without one where a word of it is not known).

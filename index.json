@@ -3,6 +3,34 @@
  "repo": "Shumtugle/aitta",
  "modules": [
   {
+   "id": "classic-midi",
+   "version": 1,
+   "kind": "library",
+   "tag": "classic-midi-1",
+   "file": "classic-midi-1.zip",
+   "bytes": 84297237,
+   "sha256": "8caf8059a39446d03056e86af320f11b7ded39afaaeb286ceba9a927a2b648bb",
+   "license": "CC-BY-NC-SA-4.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "parts": [
+      {
+       "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/classic-midi-1/classic-midi-1.zip.part1",
+       "sha256": "3af223ce7837dc4b89a82e102572860cbcab861271aa8972a84cfb94cdd4ccd7"
+      },
+      {
+       "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/classic-midi-1/classic-midi-1.zip.part2",
+       "sha256": "d7f80d705d74e49bb5056e20b92c4b99f2198132abf26d761c0d866ba19bf1da"
+      }
+     ]
+    },
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/classic-midi-1/classic-midi-1.zip"
+    }
+   ]
+  },
+  {
    "id": "hear-ru",
    "version": 1,
    "kind": "hear",
@@ -190,6 +218,22 @@
    "tier": "light",
    "group": "qwen-light",
    "role": "model"
+  },
+  {
+   "id": "piano-full",
+   "version": 1,
+   "kind": "instrument",
+   "tag": "piano-full-1",
+   "file": "piano-full-1.zip",
+   "bytes": 249930027,
+   "sha256": "af441f2cff387d0930a98ca672edee1da55610169cc55a2f8db82c89c177cc52",
+   "license": "CC-BY-3.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/piano-full-1/piano-full-1.zip"
+    }
+   ]
   },
   {
    "id": "piano-light",
