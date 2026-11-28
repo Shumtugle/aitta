@@ -1,0 +1,11 @@
+Grand piano for the sound module: a Yamaha C5 recorded at 48 kHz.
+
+Recordings: Alexander Holm. Mapping of the version this is made from: kinwie;
+retuning: Markus Fiedler. Licence: Creative Commons Attribution 3.0 Unported,
+https://creativecommons.org/licenses/by/3.0/
+
+Changes: 8 of 16 velocity layers kept, each answering up to halfway to the next; each recording reduced from 24 to 16 bits with a dither
+drawn from a fixed seed, its quiet tail cut where it stays 60 dB below its own
+peak, with a short fade; every recording packed without loss (.sq), to be
+opened back into raw 16-bit stereo where it plays. The source is kept, with
+its sums, as release piano-source-1 of the instrument's private repository.
