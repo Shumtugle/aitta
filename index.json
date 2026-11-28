@@ -192,6 +192,22 @@
    "role": "model"
   },
   {
+   "id": "piano-light",
+   "version": 1,
+   "kind": "instrument",
+   "tag": "piano-light-1",
+   "file": "piano-light-1.zip",
+   "bytes": 125774654,
+   "sha256": "dde73ac5725219b42c94306deaf32ae5f8fdb1d4e89f0394ca8c227f98e9286d",
+   "license": "CC-BY-3.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/piano-light-1/piano-light-1.zip"
+    }
+   ]
+  },
+  {
    "id": "stress-ru",
    "version": 1,
    "kind": "lexicon",
