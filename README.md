@@ -31,6 +31,7 @@ came (a model file) also names its origin as a second source.
 | `piano-light-1` | grand piano for MIDI, 8 velocity layers, packed without loss | CC-BY-3.0 |
 | `classic-midi-1` | classical piano library: 1276 live competition performances as MIDI, with a catalogue (on the shelf, two parts); made by `tools/library.py` | CC-BY-NC-SA-4.0 |
 | `translate-en-ru-1` | machine translation from English into Russian, ONNX, 8-bit (on the shelf, three parts) | CC-BY-4.0 |
+| `translate-en-ru-2` | machine translation from English into Russian for the Bergamot translator (Firefox Translations model 2.1), on the shelf | MPL-2.0 |
 
 Origins, authors and changes are in `recipes/` and, for packed pieces, in
 each piece's `NOTICE.txt`. Model files are kept exactly as their authors

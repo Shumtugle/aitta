@@ -1,0 +1,42 @@
+{
+ "name": "translate-en-ru-2",
+ "id": "translate-en-ru",
+ "version": 2,
+ "kind": "translate",
+ "about": "Machine translation from English into Russian: Firefox Translations model 2.1 (Android build), for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-en-ru-2.zip",
+ "origin": {
+  "files": {
+   "model.enru.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "184cb5cda528eeefc0f75f5d0035d787b71d74af135e3c5608d01ae02ecfb920"
+   },
+   "lex.50.50.enru.s2t.bin": {
+    "bytes": 2774540,
+    "sha256": "4d91839726b960e70b6d05c53d0cffd16262832b1c0e1ea99d66f412dcc6a239"
+   },
+   "vocab.enru.spm": {
+    "bytes": 904455,
+    "sha256": "56ee63e14e8cb926c394242adc3ed7cc602644c3d33058cff2ce2959d52a6258"
+   }
+  }
+ },
+ "take": [
+  "model.enru.intgemm.alphas.bin",
+  "lex.50.50.enru.s2t.bin",
+  "vocab.enru.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "expect": {
+  "bytes": 35258725,
+  "sha256": "dd00022b5f8e40b69160fd8d5eecbb71187d59e3beef9463978023f9dd931f6a"
+ }
+}

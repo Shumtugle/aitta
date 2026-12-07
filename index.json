@@ -301,6 +301,26 @@
    "tier": "light"
   },
   {
+   "id": "translate-en-ru",
+   "version": 2,
+   "kind": "translate",
+   "tag": "translate-en-ru-2",
+   "file": "translate-en-ru-2.zip",
+   "bytes": 35258725,
+   "sha256": "dd00022b5f8e40b69160fd8d5eecbb71187d59e3beef9463978023f9dd931f6a",
+   "license": "MPL-2.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/translate-en-ru-2/translate-en-ru-2.zip"
+    },
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-en-ru-2/translate-en-ru-2.zip"
+    }
+   ],
+   "tier": "light"
+  },
+  {
    "id": "voice-en",
    "version": 1,
    "kind": "voice",

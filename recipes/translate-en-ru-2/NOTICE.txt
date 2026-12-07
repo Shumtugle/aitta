@@ -1,0 +1,12 @@
+Machine translation from English into Russian, run on the phone.
+
+The model is the English-to-Russian translation model of Firefox
+Translations by Mozilla (version 2.1, the build Firefox delivers to Android),
+licensed under the Mozilla Public License 2.0 (LICENSE-mpl-2.0.txt).
+It was trained with the Firefox Translations training pipeline
+(https://github.com/mozilla/translations) and is run by the Bergamot
+translator, a fork of Marian NMT.
+
+Files taken unchanged from Firefox's model store: the model
+(model.enru.intgemm.alphas.bin), its shortlist (lex.50.50.enru.s2t.bin) and
+its SentencePiece vocabulary (vocab.enru.spm).
