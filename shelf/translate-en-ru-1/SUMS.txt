@@ -1,0 +1,3 @@
+69362adedc456441f52900d1f0dad1eb26bf3d3864058c3af6d62fd3a8716e14  translate-en-ru-1.zip.part1
+e90dc2c0f7dc2ef74bdf652565495f2cf01ee6cd00f00033256aaa974718fc46  translate-en-ru-1.zip.part2
+91b53ffd60634d228cab0997b0c1c9604dc0f8d39cac056a63e5ee761a255a6b  translate-en-ru-1.zip.part3

@@ -268,6 +268,39 @@
    ]
   },
   {
+   "id": "translate-en-ru",
+   "version": 1,
+   "kind": "translate",
+   "tag": "translate-en-ru-1",
+   "file": "translate-en-ru-1.zip",
+   "bytes": 115173054,
+   "sha256": "89cf9489bddc8d0d2b692526f3d16088dcaf95b33db07fd29b0d8a4ad4937737",
+   "license": "CC-BY-4.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "parts": [
+      {
+       "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/translate-en-ru-1/translate-en-ru-1.zip.part1",
+       "sha256": "69362adedc456441f52900d1f0dad1eb26bf3d3864058c3af6d62fd3a8716e14"
+      },
+      {
+       "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/translate-en-ru-1/translate-en-ru-1.zip.part2",
+       "sha256": "e90dc2c0f7dc2ef74bdf652565495f2cf01ee6cd00f00033256aaa974718fc46"
+      },
+      {
+       "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/translate-en-ru-1/translate-en-ru-1.zip.part3",
+       "sha256": "91b53ffd60634d228cab0997b0c1c9604dc0f8d39cac056a63e5ee761a255a6b"
+      }
+     ]
+    },
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-en-ru-1/translate-en-ru-1.zip"
+    }
+   ],
+   "tier": "light"
+  },
+  {
    "id": "voice-en",
    "version": 1,
    "kind": "voice",

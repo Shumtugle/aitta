@@ -1,0 +1,14 @@
+Machine translation from English into Russian, run on the phone.
+
+The model is OPUS-MT en-ru by the Language Technology Research Group at the
+University of Helsinki (Helsinki-NLP), licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+Jörg Tiedemann and Santhosh Thottingal, "OPUS-MT — Building open translation
+services for the World", EAMT 2020.
+https://huggingface.co/Helsinki-NLP/opus-mt-en-ru
+
+The ONNX export and 8-bit quantization are by Xenova
+(https://huggingface.co/Xenova/opus-mt-en-ru), files taken unchanged:
+encoder_model_quantized.onnx, decoder_model_merged_quantized.onnx, the two
+SentencePiece models, the vocabulary and the two configuration files.
+The weights were not retrained.

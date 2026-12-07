@@ -1,0 +1,58 @@
+{
+ "name": "translate-en-ru-1",
+ "id": "translate-en-ru",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from English into Russian (OPUS-MT en-ru, Marian), ONNX quantized to 8 bits: encoder, merged decoder with cache, SentencePiece models, vocabulary.",
+ "license": "CC-BY-4.0",
+ "file": "translate-en-ru-1.zip",
+ "origin": {
+  "files": {
+   "encoder_model_quantized.onnx": {
+    "bytes": 51628446,
+    "sha256": "97f28d8295d231b7da721ded06fa8c034787df2122cd8f85b904abdc4d15bd53"
+   },
+   "decoder_model_merged_quantized.onnx": {
+    "bytes": 58931576,
+    "sha256": "7efefcd793a5663bc204224a92a123524f3dfe2ffad59e5f73d6734d1b11ad04"
+   },
+   "source.spm": {
+    "bytes": 802781,
+    "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d"
+   },
+   "target.spm": {
+    "bytes": 1080169,
+    "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c"
+   },
+   "vocab.json": {
+    "bytes": 2726796,
+    "sha256": "5cf0d95d930d8d3e783c9e2f46a72f08b43a18060dab4ddefbcb66a733efedcb"
+   },
+   "config.json": {
+    "bytes": 1376,
+    "sha256": "db16bf0ea7bac239273214c3b9ab44577884227371a9a25e0191b7baf8d6f167"
+   },
+   "generation_config.json": {
+    "bytes": 293,
+    "sha256": "885345001ac4f978b5e295a04eb6bd6c346ebc7381e30d5b3dd927b178d8a5ef"
+   }
+  }
+ },
+ "take": [
+  "encoder_model_quantized.onnx",
+  "decoder_model_merged_quantized.onnx",
+  "source.spm",
+  "target.spm",
+  "vocab.json",
+  "config.json",
+  "generation_config.json"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "tier": "light",
+ "expect": {
+  "bytes": 115173054,
+  "sha256": "89cf9489bddc8d0d2b692526f3d16088dcaf95b33db07fd29b0d8a4ad4937737"
+ }
+}
