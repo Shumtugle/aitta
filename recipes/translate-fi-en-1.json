@@ -1,0 +1,42 @@
+{
+ "name": "translate-fi-en-1",
+ "id": "translate-fi-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Finnish into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary. With translate-en-ru it turns Finnish into Russian through English.",
+ "license": "MPL-2.0",
+ "file": "translate-fi-en-1.zip",
+ "origin": {
+  "files": {
+   "model.fien.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "e3887341f18bcc7787d9b59eb1229b56eefce18d49b7ebf1e62c55d65a377321"
+   },
+   "lex.50.50.fien.s2t.bin": {
+    "bytes": 5195132,
+    "sha256": "8bad431e07b062ba47f363b76e4656cc743fd608316d8a4830a4315e44ac9abb"
+   },
+   "vocab.fien.spm": {
+    "bytes": 818770,
+    "sha256": "6a866911427f2916609ae89c7f2f04a78de3fdd8aa183039ecba986635d4f246"
+   }
+  }
+ },
+ "take": [
+  "model.fien.intgemm.alphas.bin",
+  "lex.50.50.fien.s2t.bin",
+  "vocab.fien.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "expect": {
+  "bytes": 37593628,
+  "sha256": "db2035cbc1346c968ba8466fd5c92d88ca3fc92dbe3db9e119b0eea19d1970e4"
+ }
+}

@@ -321,6 +321,26 @@
    "tier": "light"
   },
   {
+   "id": "translate-fi-en",
+   "version": 1,
+   "kind": "translate",
+   "tag": "translate-fi-en-1",
+   "file": "translate-fi-en-1.zip",
+   "bytes": 37593628,
+   "sha256": "db2035cbc1346c968ba8466fd5c92d88ca3fc92dbe3db9e119b0eea19d1970e4",
+   "license": "MPL-2.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/translate-fi-en-1/translate-fi-en-1.zip"
+    },
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-fi-en-1/translate-fi-en-1.zip"
+    }
+   ],
+   "tier": "light"
+  },
+  {
    "id": "voice-en",
    "version": 1,
    "kind": "voice",
