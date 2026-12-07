@@ -1,0 +1,49 @@
+{
+ "name": "translate-it-en-1",
+ "id": "translate-it-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Italian into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-it-en-1.zip",
+ "origin": {
+  "files": {
+   "model.iten.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "21b70978ce2f3b4da7a06b5de86a09abe3acd30b9eee1b2ebb3582b9bad790bf"
+   },
+   "lex.50.50.iten.s2t.bin": {
+    "bytes": 4713616,
+    "sha256": "0700d6d70b30490e68ff9deca0b45b80310745b491855bde3a13e1692d0cbce1"
+   },
+   "vocab.iten.spm": {
+    "bytes": 812724,
+    "sha256": "3ef0211d4ae6db21440892f180f2019fe2bfc110a330ffa9d2eca9665e4f2bc5"
+   }
+  }
+ },
+ "take": [
+  "model.iten.intgemm.alphas.bin",
+  "lex.50.50.iten.s2t.bin",
+  "vocab.iten.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.iten.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.iten.s2t.bin",
+  "vocab": [
+   "vocab.iten.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 37106063,
+  "sha256": "ab741919004d8c2bdb12400c2e07d482102c5ee7d4404dd47784d9d5e1a6afb4"
+ }
+}

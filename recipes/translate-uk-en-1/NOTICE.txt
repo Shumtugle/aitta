@@ -1,0 +1,10 @@
+Machine translation from Ukrainian into English, run on the phone.
+
+The model is the Ukrainian-to-English translation model of Firefox
+Translations by Mozilla (version 1.1, from the model store Firefox uses),
+licensed under the Mozilla Public License 2.0 (LICENSE-mpl-2.0.txt).
+It was trained with the Firefox Translations training pipeline
+(https://github.com/mozilla/translations) and is run by the Bergamot
+translator, a fork of Marian NMT.
+
+Files taken unchanged from Firefox's model store: the model (model.uken.intgemm.alphas.bin), its shortlist (lex.50.50.uken.s2t.bin), its SentencePiece vocabulary (vocab.uken.spm).

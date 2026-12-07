@@ -1,0 +1,49 @@
+{
+ "name": "translate-es-en-1",
+ "id": "translate-es-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Spanish into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-es-en-1.zip",
+ "origin": {
+  "files": {
+   "model.esen.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "4aed7734152ae0045d1a69ae49c86cfda18f53c61f90e95e1d1de1c7c7c3b033"
+   },
+   "lex.50.50.esen.s2t.bin": {
+    "bytes": 4636248,
+    "sha256": "e2610211d3b9577d012638fe7e7e74ed7b4b708ce96b9e792e67c282a6492daa"
+   },
+   "vocab.esen.spm": {
+    "bytes": 816054,
+    "sha256": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad"
+   }
+  }
+ },
+ "take": [
+  "model.esen.intgemm.alphas.bin",
+  "lex.50.50.esen.s2t.bin",
+  "vocab.esen.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.esen.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.esen.s2t.bin",
+  "vocab": [
+   "vocab.esen.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 37032025,
+  "sha256": "c6f95614d1c2031d535d349275b5725675ccbeb6395c9350b5378fd3cf20a775"
+ }
+}

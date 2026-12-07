@@ -1,0 +1,49 @@
+{
+ "name": "translate-pt-en-1",
+ "id": "translate-pt-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Portuguese into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-pt-en-1.zip",
+ "origin": {
+  "files": {
+   "model.pten.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "7b854f1ec5a485dd33efd7c1bc01dd7d5a57f566957c5e47722af333f0ce9157"
+   },
+   "lex.50.50.pten.s2t.bin": {
+    "bytes": 4634492,
+    "sha256": "2685d8b6530be92a4db4cc61f15a097eb114552be15cb6c1699e9d2d99d24470"
+   },
+   "vocab.pten.spm": {
+    "bytes": 816726,
+    "sha256": "d9f46182823d5bbc84201252b2dfcac28f63e561f0ec827ed858f241864c9def"
+   }
+  }
+ },
+ "take": [
+  "model.pten.intgemm.alphas.bin",
+  "lex.50.50.pten.s2t.bin",
+  "vocab.pten.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.pten.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.pten.s2t.bin",
+  "vocab": [
+   "vocab.pten.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 37030947,
+  "sha256": "c0a05fb7dea9644893861b03aded82a712d1c14239cf018ae8cf8c398432b290"
+ }
+}

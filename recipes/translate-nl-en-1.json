@@ -1,0 +1,49 @@
+{
+ "name": "translate-nl-en-1",
+ "id": "translate-nl-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Dutch into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-nl-en-1.zip",
+ "origin": {
+  "files": {
+   "model.nlen.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "ff987741ff15a5d94fff16cbef28f2b0a85a6e9547d982fad60ac09d16d11270"
+   },
+   "lex.50.50.nlen.s2t.bin": {
+    "bytes": 4862412,
+    "sha256": "811ac8f9dcbd12706e2d73a7057a7bbe6b9f0607d15170ffe9439977e8229b41"
+   },
+   "vocab.nlen.spm": {
+    "bytes": 807708,
+    "sha256": "c09588ca5662b230ed65bd39a07f58d9f7dd21c3a19e4aeb1bff39bf3b297c56"
+   }
+  }
+ },
+ "take": [
+  "model.nlen.intgemm.alphas.bin",
+  "lex.50.50.nlen.s2t.bin",
+  "vocab.nlen.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.nlen.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.nlen.s2t.bin",
+  "vocab": [
+   "vocab.nlen.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 37249839,
+  "sha256": "e932ec9a74018e542b9e52cb84e1612fddc956a3f7f0f2b130352a526f9c604b"
+ }
+}

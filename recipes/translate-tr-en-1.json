@@ -1,0 +1,49 @@
+{
+ "name": "translate-tr-en-1",
+ "id": "translate-tr-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Turkish into English: Firefox Translations model 1.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-tr-en-1.zip",
+ "origin": {
+  "files": {
+   "model.tren.intgemm.alphas.bin": {
+    "bytes": 17140836,
+    "sha256": "bd18594ac5a7f1d9997e7ea5bd80272082219cf8b1ce604766e4f207eb86abbf"
+   },
+   "lex.50.50.tren.s2t.bin": {
+    "bytes": 4662492,
+    "sha256": "d3374ab5267a73ee1aa1d926a298bd349426835f40856991ee959bc5cd4f9fce"
+   },
+   "vocab.tren.spm": {
+    "bytes": 811353,
+    "sha256": "ed328e589a3ccd70fd3ce7773fc3c01d8b7b18c687464cacf17fd40a8c0daadd"
+   }
+  }
+ },
+ "take": [
+  "model.tren.intgemm.alphas.bin",
+  "lex.50.50.tren.s2t.bin",
+  "vocab.tren.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.tren.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.tren.s2t.bin",
+  "vocab": [
+   "vocab.tren.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 22632617,
+  "sha256": "f9c30c8325e5306c80ee0429c3aebd979ea3d3dc7e4c3965d007a32cf07d468d"
+ }
+}

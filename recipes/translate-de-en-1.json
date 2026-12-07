@@ -1,0 +1,49 @@
+{
+ "name": "translate-de-en-1",
+ "id": "translate-de-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from German into English: Firefox Translations model 2.0, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-de-en-1.zip",
+ "origin": {
+  "files": {
+   "model.deen.intgemm.alphas.bin": {
+    "bytes": 31561787,
+    "sha256": "3e6f7c2c2425d10824797270b382bee718ff34af2cab9308841c82ca46dc6f20"
+   },
+   "lex.50.50.deen.s2t.bin": {
+    "bytes": 4945796,
+    "sha256": "113b98460468360cca68c042e1cddf49c4e1931cbb975ed04349c9a3bd607010"
+   },
+   "vocab.deen.spm": {
+    "bytes": 810073,
+    "sha256": "69f730becafa48e3bb2c244eab66456877c08959a02f2bd5519b5a3088b62f9c"
+   }
+  }
+ },
+ "take": [
+  "model.deen.intgemm.alphas.bin",
+  "lex.50.50.deen.s2t.bin",
+  "vocab.deen.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.deen.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.deen.s2t.bin",
+  "vocab": [
+   "vocab.deen.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 37335590,
+  "sha256": "a9c8a671ea4decedadd3d800006ee8fbca98aaaf2ee0e283df7536a6b859b853"
+ }
+}

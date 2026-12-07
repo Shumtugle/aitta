@@ -1,0 +1,49 @@
+{
+ "name": "translate-uk-en-1",
+ "id": "translate-uk-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Ukrainian into English: Firefox Translations model 1.1, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-uk-en-1.zip",
+ "origin": {
+  "files": {
+   "model.uken.intgemm.alphas.bin": {
+    "bytes": 17141051,
+    "sha256": "2e7b8bc9d2569d8b4ae244e964cdc343a0aa3735cc83ecb664be84a37cb45f48"
+   },
+   "lex.50.50.uken.s2t.bin": {
+    "bytes": 3914120,
+    "sha256": "32b5e0df493671a223cb5cb32430181cbb7fe6b5562c91dbc3d35410d37e5ff6"
+   },
+   "vocab.uken.spm": {
+    "bytes": 886410,
+    "sha256": "8b51480dfc4ca2d7a08d2bfdaa9e57353ca97e6cf3d5f9aba4c0179d3665bfc0"
+   }
+  }
+ },
+ "take": [
+  "model.uken.intgemm.alphas.bin",
+  "lex.50.50.uken.s2t.bin",
+  "vocab.uken.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.uken.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.uken.s2t.bin",
+  "vocab": [
+   "vocab.uken.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 21959521,
+  "sha256": "f75baacc8226aff248653f3079afe800cb3fd41bf9fb7b7b9627ee9bfa2bd4c2"
+ }
+}
