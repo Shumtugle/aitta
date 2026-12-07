@@ -73,25 +73,40 @@ def version(r):
     return tuple(int(x) for x in re.findall(r"\d+", r.get("version", "0")))
 
 
-def released(r):
-    """A record every Firefox receives: no test channel's mark, no letter in its version."""
-    return not r.get("filter_expression") and not re.search(r"[a-z]", r.get("version", ""), re.I)
+def channel_only(r):
+    """A record held back for a test channel of the browser, not for every copy of it."""
+    return re.search(r"channel|nightly|beta|aurora", r.get("filter_expression") or "", re.I) is not None
 
 
 def choose(records, f, t):
-    """The files of the newest released model for a pair, one record for each kind of file."""
-    mine = [r for r in records if r.get("fromLang") == f and r.get("toLang") == t and released(r)]
-    plain = [r for r in mine if not r.get("variant") and r.get("architecture") in (None, "", "base")]
-    mine = plain or mine
-    models = [r for r in mine if r.get("fileType") == "model"]
-    if not models:
-        return None
-    top = max(version(r) for r in models)
-    best = {}
-    for r in mine:
-        if version(r) == top and r.get("fileType") in ORDER and r["fileType"] not in best:
-            best[r["fileType"]] = r
-    return sorted(best.values(), key=lambda r: ORDER[r["fileType"]])
+    """
+    The files of the newest model for a pair, one record for each kind of file:
+    first among records every Firefox receives; failing that, among those that
+    only wait for a newer Firefox (a version gate, nothing to us); never one
+    kept for a test channel. Returns the records and a word on what was chosen.
+    """
+    pair = [r for r in records if r.get("fromLang") == f and r.get("toLang") == t]
+    plain = [r for r in pair if not r.get("variant") and r.get("architecture") in (None, "", "base")]
+    pair = plain or pair
+    tiers = [
+        ("released", [r for r in pair if not r.get("filter_expression") and not re.search(r"[a-z]", r.get("version", ""), re.I)]),
+        ("for newer Firefox", [r for r in pair if not channel_only(r) and not re.search(r"[a-z]", r.get("version", ""), re.I)]),
+        ("pre-release version", [r for r in pair if not channel_only(r)]),
+    ]
+    for why, mine in tiers:
+        models = [r for r in mine if r.get("fileType") == "model"]
+        if not models:
+            continue
+        top = max(version(r) for r in models)
+        best = {}
+        for r in mine:
+            if version(r) == top and r.get("fileType") in ORDER and r["fileType"] not in best:
+                best[r["fileType"]] = r
+        return sorted(best.values(), key=lambda r: ORDER[r["fileType"]]), why
+    for r in pair:
+        say("    seen: %s %s, filter %r, architecture %r, variant %r" % (
+            r.get("fileType"), r.get("version"), r.get("filter_expression"), r.get("architecture"), r.get("variant")))
+    return None, ""
 
 
 def fetch(base, chosen, where):
@@ -225,12 +240,12 @@ def main():
     made, missing = [], []
     for f, t in pairs:
         say("%s into %s" % (NAMES.get(f, f), NAMES.get(t, t)))
-        chosen = choose(records, f, t)
+        chosen, why = choose(records, f, t)
         if not chosen:
-            say("  the store has no released model for this pair")
+            say("  the store has no model for this pair that is not kept for a test channel")
             missing.append(f + "-" + t)
             continue
-        say("  version", chosen[0].get("version"), ":", ", ".join(r["fileType"] for r in chosen))
+        say("  version", chosen[0].get("version"), "(%s)" % why, ":", ", ".join(r["fileType"] for r in chosen))
         where = os.path.join(WORK, f + t)
         files = fetch(base, chosen, where)
         name, new = make(f, t, files, where)
