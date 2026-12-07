@@ -605,6 +605,30 @@
    }
   },
   {
+   "id": "translate-zh-en",
+   "version": 1,
+   "kind": "translate",
+   "tag": "translate-zh-en-1",
+   "file": "translate-zh-en-1.zip",
+   "bytes": 54574612,
+   "sha256": "ee6f78f31d9569c60e42a8fa46ea5719484d0d1d12c49db08f80af0f50b0eee1",
+   "license": "MPL-2.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-zh-en-1/translate-zh-en-1.zip"
+    }
+   ],
+   "tier": "light",
+   "use": {
+    "model": "model.zhen.intgemm.alphas.bin",
+    "shortlist": "lex.50.50.zhen.s2t.bin",
+    "vocab": [
+     "vocab.zhen.spm"
+    ]
+   }
+  },
+  {
    "id": "voice-en",
    "version": 1,
    "kind": "voice",

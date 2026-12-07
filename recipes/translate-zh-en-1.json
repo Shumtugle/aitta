@@ -1,0 +1,49 @@
+{
+ "name": "translate-zh-en-1",
+ "id": "translate-zh-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Chinese into English: Firefox Translations model 2.1, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-zh-en-1.zip",
+ "origin": {
+  "files": {
+   "model.zhen.intgemm.alphas.bin": {
+    "bytes": 43977787,
+    "sha256": "5cd149601802fc8a18124a1c1306144dbbedc058630c4ddb2d53aa76fa9c7c06"
+   },
+   "lex.50.50.zhen.s2t.bin": {
+    "bytes": 9219192,
+    "sha256": "8524dd4c93ffd7f0ae7be32f77a7c14fea7cdbbebe34ea6ad0ec368d5ddd8b13"
+   },
+   "vocab.zhen.spm": {
+    "bytes": 1359697,
+    "sha256": "dff594318ab7d8b7b60b844ab98ebe6b932ae8045fab15235404c787715965b3"
+   }
+  }
+ },
+ "take": [
+  "model.zhen.intgemm.alphas.bin",
+  "lex.50.50.zhen.s2t.bin",
+  "vocab.zhen.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.zhen.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.zhen.s2t.bin",
+  "vocab": [
+   "vocab.zhen.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 54574612,
+  "sha256": "ee6f78f31d9569c60e42a8fa46ea5719484d0d1d12c49db08f80af0f50b0eee1"
+ }
+}
