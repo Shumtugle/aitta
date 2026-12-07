@@ -86,6 +86,13 @@ def choose(records, f, t):
     kept for a test channel. Returns the records and a word on what was chosen.
     """
     pair = [r for r in records if r.get("fromLang") == f and r.get("toLang") == t]
+    if not pair:
+        # a language the store names with its script (Chinese as zh-Hans): the simplified script first
+        near = [r for r in records if (r.get("fromLang") or "").lower().startswith(f + "-") and r.get("toLang") == t]
+        tags = sorted(set(r["fromLang"] for r in near), key=lambda x: ("hans" not in x.lower(), x))
+        if tags:
+            say("  the store names it", tags[0])
+            pair = [r for r in near if r["fromLang"] == tags[0]]
     plain = [r for r in pair if not r.get("variant") and r.get("architecture") in (None, "", "base")]
     pair = plain or pair
     tiers = [
@@ -103,6 +110,10 @@ def choose(records, f, t):
             if version(r) == top and r.get("fileType") in ORDER and r["fileType"] not in best:
                 best[r["fileType"]] = r
         return sorted(best.values(), key=lambda r: ORDER[r["fileType"]]), why
+    if not pair:
+        others = sorted(set(r.get("fromLang", "") + "-" + r.get("toLang", "") for r in records
+                            if f in (r.get("fromLang") or "").lower() or f in (r.get("toLang") or "").lower()))
+        say("    seen pairs with %s: %s" % (f, ", ".join(others) or "none"))
     for r in pair:
         say("    seen: %s %s, filter %r, architecture %r, variant %r" % (
             r.get("fileType"), r.get("version"), r.get("filter_expression"), r.get("architecture"), r.get("variant")))
