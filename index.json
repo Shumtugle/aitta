@@ -437,6 +437,54 @@
    }
   },
   {
+   "id": "translate-ja-en",
+   "version": 1,
+   "kind": "translate",
+   "tag": "translate-ja-en-1",
+   "file": "translate-ja-en-1.zip",
+   "bytes": 54787119,
+   "sha256": "72cf558ef12c17ed58c89f9e8552c008fb88efc8e87c2b5d510fea506c59d57e",
+   "license": "MPL-2.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-ja-en-1/translate-ja-en-1.zip"
+    }
+   ],
+   "tier": "light",
+   "use": {
+    "model": "model.jaen.intgemm.alphas.bin",
+    "shortlist": "lex.50.50.jaen.s2t.bin",
+    "vocab": [
+     "vocab.jaen.spm"
+    ]
+   }
+  },
+  {
+   "id": "translate-ko-en",
+   "version": 1,
+   "kind": "translate",
+   "tag": "translate-ko-en-1",
+   "file": "translate-ko-en-1.zip",
+   "bytes": 54023300,
+   "sha256": "6fd73e07d2ec3174fca84e9d6e9c17b79ceb0372b4194d52e25284ae5c002f00",
+   "license": "MPL-2.0",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/translate-ko-en-1/translate-ko-en-1.zip"
+    }
+   ],
+   "tier": "light",
+   "use": {
+    "model": "model.koen.intgemm.alphas.bin",
+    "shortlist": "lex.50.50.koen.s2t.bin",
+    "vocab": [
+     "vocab.koen.spm"
+    ]
+   }
+  },
+  {
    "id": "translate-nl-en",
    "version": 1,
    "kind": "translate",

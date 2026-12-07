@@ -1,0 +1,49 @@
+{
+ "name": "translate-ko-en-1",
+ "id": "translate-ko-en",
+ "version": 1,
+ "kind": "translate",
+ "about": "Machine translation from Korean into English: Firefox Translations model 2.1, for the Bergamot translator: int8 model, shortlist, SentencePiece vocabulary.",
+ "license": "MPL-2.0",
+ "file": "translate-ko-en-1.zip",
+ "origin": {
+  "files": {
+   "model.koen.intgemm.alphas.bin": {
+    "bytes": 43977787,
+    "sha256": "7cb30cbc0a86e242084756445268a2346136771c92b884d9b4ebb077f67d5507"
+   },
+   "lex.50.50.koen.s2t.bin": {
+    "bytes": 8617516,
+    "sha256": "b26291f063ce216a74239275f0485534a38111203e59d42a2a56ba62d6eeb196"
+   },
+   "vocab.koen.spm": {
+    "bytes": 1410063,
+    "sha256": "1c72b740ab793cdc3a8f16913dd6b4e806c77421077dd2d85edeb7be38418598"
+   }
+  }
+ },
+ "take": [
+  "model.koen.intgemm.alphas.bin",
+  "lex.50.50.koen.s2t.bin",
+  "vocab.koen.spm"
+ ],
+ "add": [
+  "NOTICE.txt"
+ ],
+ "licenses": [
+  "mpl-2.0.txt"
+ ],
+ "tier": "light",
+ "engine": "bergamot",
+ "use": {
+  "model": "model.koen.intgemm.alphas.bin",
+  "shortlist": "lex.50.50.koen.s2t.bin",
+  "vocab": [
+   "vocab.koen.spm"
+  ]
+ },
+ "expect": {
+  "bytes": 54023300,
+  "sha256": "6fd73e07d2ec3174fca84e9d6e9c17b79ceb0372b4194d52e25284ae5c002f00"
+ }
+}
