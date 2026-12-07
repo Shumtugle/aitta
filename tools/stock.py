@@ -376,7 +376,7 @@ def index():
             else:
                 first = {"parts": [{"url": raw + p, "sha256": sha256(os.path.join(SHELF, n, p))} for p in shelved]}
             e["sources"].insert(0, first)
-        for k in ("tier", "needs", "group", "role"):
+        for k in ("tier", "needs", "group", "role", "use"):
             if k in r:
                 e[k] = r[k]
         if r.get("pack") == "none" and r["origin"].get("url") and r.get("copy") != "private":

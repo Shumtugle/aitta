@@ -63,6 +63,17 @@ in `SUMS.txt`. The index names the shelf first and the release after it, so
 a phone finds the piece either way. A shelved piece can still be published
 as a release later with `upload`; nothing else changes.
 
+Translation models come straight from Firefox's model store, a recipe
+written for each:
+
+```sh
+python3 tools/translations.py es fr de zh              # into English: fetch, check, write recipes, build
+python3 tools/translations.py --publish es fr de zh    # and publish, index, commit, push
+```
+
+A recipe of a translation piece also says which of its files is the model,
+the shortlist and the vocabularies (`use`); the index carries that along.
+
 Python 3 only; uploading also needs the `gh` tool. Work files go to `./work`.
 
 ## Licence
