@@ -3,6 +3,26 @@
  "repo": "Shumtugle/aitta",
  "modules": [
   {
+   "id": "catalog-feeds",
+   "version": 1,
+   "kind": "catalog",
+   "tag": "catalog-feeds-1",
+   "file": "catalog-feeds-1.zip",
+   "bytes": 614295,
+   "sha256": "cb0e555272713227dce50fec484f3687fa22793e61531e441413e0ba7e5a5bf2",
+   "license": "MIT",
+   "unpack": "zip",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Shumtugle/aitta/main/shelf/catalog-feeds-1/catalog-feeds-1.zip"
+    },
+    {
+     "url": "https://github.com/Shumtugle/aitta/releases/download/catalog-feeds-1/catalog-feeds-1.zip"
+    }
+   ],
+   "tier": "light"
+  },
+  {
    "id": "classic-midi",
    "version": 1,
    "kind": "library",

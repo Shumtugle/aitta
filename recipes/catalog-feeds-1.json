@@ -1,0 +1,38 @@
+{
+ "name": "catalog-feeds-1",
+ "id": "catalog-feeds",
+ "version": 1,
+ "kind": "catalog",
+ "about": "A catalogue of news lists by rubric (topics, countries, cities), names in English, Russian and Finnish, the language of each rubric's lists; from Kagi News' feed lists.",
+ "license": "MIT",
+ "file": "catalog-feeds-1.zip",
+ "origin": {
+  "repo": "https://github.com/kagisearch/kite-public",
+  "commit": "f48c6cbcf22a75488a2b508bdf83381676e49736",
+  "files": {
+   "kite_feeds.json": {
+    "bytes": 775897,
+    "sha256": "424dc83854e5b54980758f65ba69ad05adfaad571dbb20834c88a0f75f2c5991"
+   },
+   "core_feeds.py": {
+    "bytes": 56535,
+    "sha256": "02f65ba31c01b3699890dce5471f4dfa017e0b26085602f97d108703be42be3a"
+   },
+   "LICENSE": {
+    "bytes": 1068,
+    "sha256": "f7ae822220cdcc928762458983fddbf1d517f1c81f1455940fbf3bc960e24cf3"
+   }
+  }
+ },
+ "take": [],
+ "add": [
+  "catalog.json",
+  "NOTICE.txt",
+  "LICENSE-catalogue.txt"
+ ],
+ "tier": "light",
+ "expect": {
+  "bytes": 614295,
+  "sha256": "cb0e555272713227dce50fec484f3687fa22793e61531e441413e0ba7e5a5bf2"
+ }
+}

@@ -1,0 +1,6 @@
+A catalogue of news lists by rubric: 249 rubrics, 12189 lists.
+
+Made with tools/catalog.py from the community-curated feed lists of Kagi News
+(https://github.com/kagisearch/kite-public, commit f48c6cbcf22a75488a2b508bdf83381676e49736, 2026-12-07), kite_feeds.json
+and core_feeds.py, under the MIT License (LICENSE-catalogue.txt). The format
+is described in tools/catalog.py.

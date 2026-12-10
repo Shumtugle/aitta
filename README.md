@@ -71,6 +71,14 @@ python3 tools/translations.py es fr de zh              # into English: fetch, ch
 python3 tools/translations.py --publish es fr de zh    # and publish, index, commit, push
 ```
 
+The catalogue of news lists by rubric (`catalog-feeds`) is made from the
+community-curated lists of Kagi News (MIT); its format is described in
+`tools/catalog.py`:
+
+```sh
+python3 tools/catalog.py --shelve <checkout of kagisearch/kite-public>    # new version only if it changed
+```
+
 A recipe of a translation piece also says which of its files is the model,
 the shortlist and the vocabularies (`use`); the index carries that along.
 
