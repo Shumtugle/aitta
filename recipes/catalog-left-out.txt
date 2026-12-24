@@ -1,0 +1,9 @@
+# News lists the catalogue does not carry, whatever its origin holds.
+# One address to a line, a tab, the reason. An address is matched in any spelling
+# (http or https, www or not, a port, a slash at the end, letter case, a query), and
+# only that address: nothing else of the same site is left out by it.
+https://www.rt.com/rss/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://www.rt.com/rss/news/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://www.rt.com/rss/business/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://russian.rt.com/rss/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://eadaily.com/ru/rss/energy.xml	EADaily: listed in Annex XV to Regulation (EU) No 833/2014

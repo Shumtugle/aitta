@@ -30,6 +30,7 @@ came (a model file) also names its origin as a second source.
 | `llm-e4b-vision-1` | image projector for it, F16: linked, not copied | see origin |
 | `piano-light-1` | grand piano for MIDI, 8 velocity layers, packed without loss | CC-BY-3.0 |
 | `classic-midi-1` | classical piano library: 1276 live competition performances as MIDI, with a catalogue (on the shelf, two parts); made by `tools/library.py` | CC-BY-NC-SA-4.0 |
+| `catalog-feeds-2` | news lists by rubric: 249 rubrics, 12184 lists, made by `tools/catalog.py` (on the shelf) | MIT |
 | `translate-en-ru-1` | machine translation from English into Russian, ONNX, 8-bit (on the shelf, three parts) | CC-BY-4.0 |
 | `translate-en-ru-2` | machine translation from English into Russian for the Bergamot translator (Firefox Translations model 2.1), on the shelf | MPL-2.0 |
 | `translate-fi-en-1` | machine translation from Finnish into English for the Bergamot translator (Firefox Translations model 2.0), on the shelf; with `translate-en-ru` it reaches Russian | MPL-2.0 |
@@ -73,7 +74,8 @@ python3 tools/translations.py --publish es fr de zh    # and publish, index, com
 
 The catalogue of news lists by rubric (`catalog-feeds`) is made from the
 community-curated lists of Kagi News (MIT); its format is described in
-`tools/catalog.py`:
+`tools/catalog.py`. Addresses in `recipes/catalog-left-out.txt` are never taken,
+whatever a newer origin holds:
 
 ```sh
 python3 tools/catalog.py --shelve <checkout of kagisearch/kite-public>    # new version only if it changed
