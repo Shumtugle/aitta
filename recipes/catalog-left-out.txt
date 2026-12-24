@@ -7,3 +7,5 @@ https://www.rt.com/rss/news/	RT: several of its editions are listed in Annex XV 
 https://www.rt.com/rss/business/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
 https://russian.rt.com/rss/	RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
 https://eadaily.com/ru/rss/energy.xml	EADaily: listed in Annex XV to Regulation (EU) No 833/2014
+https://sputnik-abkhazia.info/export/rss2/archive/index.xml	Sputnik: listed with its subsidiaries in Annex XV to Regulation (EU) No 833/2014
+https://sputnik-georgia.com/export/rss2/archive/index.xml	Sputnik: listed with its subsidiaries in Annex XV to Regulation (EU) No 833/2014

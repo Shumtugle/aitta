@@ -1,0 +1,22 @@
+A catalogue of news lists by rubric: 249 rubrics, 12182 lists.
+
+Made with tools/catalog.py from the community-curated feed lists of Kagi News
+(https://github.com/kagisearch/kite-public, commit f48c6cbcf22a75488a2b508bdf83381676e49736, 2026-12-07), kite_feeds.json
+and core_feeds.py, under the MIT License (LICENSE-catalogue.txt). The format
+is described in tools/catalog.py.
+
+Left out of it, 7 lists in all:
+https://www.rt.com/rss/
+  RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://www.rt.com/rss/news/
+  RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://www.rt.com/rss/business/
+  RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://russian.rt.com/rss/
+  RT: several of its editions are listed in Annex XV to Regulation (EU) No 833/2014
+https://eadaily.com/ru/rss/energy.xml
+  EADaily: listed in Annex XV to Regulation (EU) No 833/2014
+https://sputnik-abkhazia.info/export/rss2/archive/index.xml
+  Sputnik: listed with its subsidiaries in Annex XV to Regulation (EU) No 833/2014
+https://sputnik-georgia.com/export/rss2/archive/index.xml
+  Sputnik: listed with its subsidiaries in Annex XV to Regulation (EU) No 833/2014
