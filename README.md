@@ -74,8 +74,9 @@ python3 tools/translations.py --publish es fr de zh    # and publish, index, com
 
 The catalogue of news lists by rubric (`catalog-feeds`) is made from the
 community-curated lists of Kagi News (MIT); its format is described in
-`tools/catalog.py`. Addresses in `recipes/catalog-left-out.txt` are never taken,
-whatever a newer origin holds:
+`tools/catalog.py`. Lists of the domains in `recipes/catalog-left-out.txt`
+(publishers the EU has forbidden to spread) and of their subdomains are never
+taken, whatever a newer origin holds:
 
 ```sh
 python3 tools/catalog.py --shelve <checkout of kagisearch/kite-public>    # new version only if it changed

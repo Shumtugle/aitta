@@ -23,10 +23,9 @@ This turns them into one plain file, catalog.json, any application reads:
 
 The three files it is made from are the recipe's origin, checked by their sums
 (they come from the checkout, --from); the piece holds catalog.json, the
-catalogue's licence and a notice. Addresses named in recipes/catalog-left-out.txt
-are never taken, in any rubric, so a newer origin cannot bring them back; other
-lists of the same hosts are taken and named in the output, for a person to
-decide. A catalogue that comes out the same as the
+catalogue's licence and a notice. Lists of the domains named in
+recipes/catalog-left-out.txt are never taken, in any rubric, so a newer origin
+cannot bring them back. A catalogue that comes out the same as the
 newest recipe's is left as it is; a changed one is the next version.
 """
 
@@ -57,34 +56,43 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def spelled(address):
-    """One spelling of an address, for telling whether two are the same: the host without www, port or
-    a dot at the end, the path without doubled slashes or one at the end, small letters, no query."""
-    u = urllib.parse.urlsplit(address.strip())
-    host = (u.hostname or "").rstrip(".")
-    path = re.sub(r"/+", "/", urllib.parse.unquote(u.path)).rstrip("/")
-    return (re.sub(r"^www\.", "", host) + path).lower()
+def host(address):
+    """The host an address leads to, in small letters, without a port or a dot at the end."""
+    try:
+        return (urllib.parse.urlsplit(address.strip()).hostname or "").rstrip(".").lower()
+    except ValueError:
+        return ""
 
 
 def left_out():
-    """The addresses never taken, each in one spelling, with its line as written."""
+    """The domains never taken, each with its publisher."""
     out = {}
     with open(LEFT_OUT, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
             line = line.rstrip("\n")
             if not line.strip() or line.startswith("#"):
                 continue
-            if not re.match(r"https?://[^\s/]+/\S*\t\S", line):
-                sys.exit("%s, line %d: an address, a tab, the reason" % (LEFT_OUT, n))
-            out[spelled(line.split("\t")[0])] = line
+            if not re.match(r"[a-z0-9.-]+\.[a-z][a-z0-9-]+\t\S", line):
+                sys.exit("%s, line %d: a domain, a tab, the publisher" % (LEFT_OUT, n))
+            domain, publisher = line.split("\t", 1)
+            out[domain] = publisher
     return out
+
+
+def forbidden(address, without):
+    """The domain of the list an address belongs to, itself or as a subdomain; None when to none."""
+    parts = host(address).split(".")
+    for i in range(len(parts) - 1):
+        if ".".join(parts[i:]) in without:
+            return ".".join(parts[i:])
+    return None
 
 
 def clean(feeds, without):
     out = []
     for f in feeds:
         f = (f or "").strip()
-        if re.match(r"(?i)^https?://\S+$", f) and f not in out and spelled(f) not in without:
+        if re.match(r"(?i)^https?://\S+$", f) and f not in out and not forbidden(f, without):
             out.append(f)
     return out
 
@@ -130,14 +138,17 @@ def main():
     commit = subprocess.run(["git", "-C", src, "log", "-1", "--format=%H %cs"], capture_output=True, text=True).stdout.split()
     without = left_out()
     body, rubrics = convert(src, without)
-    whole = sum(len(r["feeds"]) for r in convert(src, {})[1])
+    all_rubrics = convert(src, {})[1]
+    whole = sum(len(r["feeds"]) for r in all_rubrics)
     gone = whole - sum(len(r["feeds"]) for r in rubrics)
-    print("left out:", gone, "of", whole, "lists,", len(without), "addresses named")
-    hosts = {a.split("/")[0] for a in without}
-    for r in rubrics:
+    print("left out:", gone, "of", whole, "lists,", len(without), "domains named")
+    met = {}
+    for r in all_rubrics:
         for f in r["feeds"]:
-            if spelled(f).split("/")[0] in hosts:
-                print("same host as one left out, taken:", r["key"], f)
+            domain = forbidden(f, without)
+            if domain:
+                met[domain] = without[domain]
+                print("  ", r["key"], f)
     n = 1
     while os.path.exists(os.path.join(RECIPES, "catalog-feeds-%d.json" % (n + 1))):
         n += 1
@@ -164,7 +175,7 @@ def main():
                 "Left out of it, %d lists in all:\n%s"
                 % (len(rubrics), sum(len(r["feeds"]) for r in rubrics),
                    commit[0] if commit else "?", commit[1] if len(commit) > 1 else "?", gone,
-                   "".join(x.replace("\t", "\n  ") + "\n" for x in without.values())))
+                   "".join("%s, %s\n" % (x, met[x]) for x in sorted(met))))
     r = {
         "name": name, "id": "catalog-feeds", "version": n, "kind": "catalog",
         "about": "A catalogue of news lists by rubric (topics, countries, cities), names in English, "
