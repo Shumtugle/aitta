@@ -82,6 +82,9 @@ taken, whatever a newer origin holds:
 python3 tools/catalog.py --shelve <checkout of kagisearch/kite-public>    # new version only if it changed
 ```
 
+Versions 1 and 2 of the catalogue were taken down: they still carried such lists.
+Their numbers are not used again.
+
 A recipe of a translation piece also says which of its files is the model,
 the shortlist and the vocabularies (`use`); the index carries that along.
 

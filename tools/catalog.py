@@ -149,9 +149,9 @@ def main():
             if domain:
                 met[domain] = without[domain]
                 print("  ", r["key"], f)
-    n = 1
-    while os.path.exists(os.path.join(RECIPES, "catalog-feeds-%d.json" % (n + 1))):
-        n += 1
+    # The newest there is: older ones may have been taken down, and their numbers are not given again.
+    taken = [re.match(r"catalog-feeds-(\d+)\.json$", x) for x in os.listdir(RECIPES)]
+    n = max([int(m.group(1)) for m in taken if m] or [1])
     name = "catalog-feeds-%d" % n
     have = os.path.join(RECIPES, name, "catalog.json")
     if os.path.exists(have):
